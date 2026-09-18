@@ -7,7 +7,7 @@
 // Dán URL Web App của bạn (có dạng https://script.google.com/macros/s/AKfycb.../exec) vào đây.
 // Khi triển khai lên Vercel, link này sẽ được gọi tự động ngầm bên dưới cho mọi thí sinh.
 // =========================================================================
-const HARDCODED_WEBHOOK_URL = "";
+const HARDCODED_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzXxjOmg41-2UOWPRl3InanWe7pzqg5mNF7tntAVLAVosTnrdCpdi0jFHXcgjFeRw/exec";
 
 const STORAGE_KEY_WEBHOOK = "itba_google_sheet_webhook_url";
 const STORAGE_KEY_HISTORY = "itba_test_history";
