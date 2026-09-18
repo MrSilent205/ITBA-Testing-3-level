@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hệ Thống Kiểm Tra Kiến Thức ITBA Junior Trực Tuyến</title>
+  <meta name="description" content="Trang web đánh giá năng lực và kiểm tra kiến thức Business Analyst (ITBA Junior) chuẩn 3 cấp độ với cấu trúc 20 câu hỏi ngẫu nhiên và tích hợp Google Sheets.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- SVG Gradients for Score Gauge -->
+  <svg style="position: absolute; width: 0; height: 0; pointer-events: none;">
+    <defs>
+      <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#6366f1" />
+        <stop offset="50%" stop-color="#38bdf8" />
+        <stop offset="100%" stop-color="#10b981" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div class="container">
+    <!-- Header / Navbar -->
+    <header class="navbar" id="topNavbar">
+      <div class="logo-group">
+        <div class="logo-badge" id="logoBadge">BA</div>
+        <div class="logo-text">
+          <h1 id="appTitle">ITBA Junior Assessment</h1>
+          <p id="appSubtitle">Đánh giá năng lực Business Analysis 3 Cấp độ</p>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <button type="button" class="btn-icon" id="btnOpenConfig" title="Cấu hình Google Sheets kết nối">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+          </svg>
+          <span>Kết nối Google Sheet</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===================================================
+         MÀN HÌNH 1: ĐĂNG NHẬP & THỂ LỆ BÀI THI
+         =================================================== -->
+    <main class="login-screen" id="screenLogin">
+      <div class="hero-banner">
+        <div class="badge-tag indigo">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+          Bài Test Năng Lực Chuẩn Junior
+        </div>
+        <h2 class="hero-title">Khảo Sát Kiến Thức ITBA Toàn Diện</h2>
+        <p class="hero-desc">
+          Bộ đề chuẩn hóa gồm 20 câu hỏi ngẫu nhiên bao phủ Nền tảng BA, Kỹ thuật phân tích UML/BPMN, Agile/Scrum, CSDL SQL và RESTful API.
+        </p>
+      </div>
+
+      <!-- Khung thể lệ bài thi -->
+      <section class="info-rules-grid" aria-label="Thể lệ bài thi">
+        <div class="rule-card">
+          <div class="rule-icon">📝</div>
+          <div class="rule-number">20 Câu hỏi</div>
+          <div class="rule-text">Mỗi câu 1 điểm (Thang 20đ)</div>
+        </div>
+        <div class="rule-card">
+          <div class="rule-icon">⚖️</div>
+          <div class="rule-number">3 Cấp độ</div>
+          <div class="rule-text">10 Dễ • 5 Khá • 5 Khó</div>
+        </div>
+        <div class="rule-card">
+          <div class="rule-icon">⏱️</div>
+          <div class="rule-number">1 Phút / Câu</div>
+          <div class="rule-text">Tự động nhảy câu khi hết giờ</div>
+        </div>
+        <div class="rule-card">
+          <div class="rule-icon">📊</div>
+          <div class="rule-number">Google Sheets</div>
+          <div class="rule-text">Đồng bộ kết quả ngay lập tức</div>
+        </div>
+      </section>
+
+      <!-- Form đăng nhập -->
+      <section class="glass-card login-form-wrapper" aria-label="Thông tin thí sinh">
+        <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 20px; text-align: center;">
+          Thông Tin Thí Sinh
+        </h3>
+        
+        <form id="formLogin">
+          <div class="form-group">
+            <label for="inputStudentName" class="form-label">
+              Họ và tên thí sinh <span class="required">*</span>
+            </label>
+            <div class="input-icon-wrapper">
+              <span class="input-icon">👤</span>
+              <input type="text" id="inputStudentName" class="form-input" placeholder="Ví dụ: Nguyễn Văn An" required autocomplete="name">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="inputClassCode" class="form-label">
+              Mã lớp học / Khóa học <span class="required">*</span>
+            </label>
+            <div class="input-icon-wrapper">
+              <span class="input-icon">🏫</span>
+              <input type="text" id="inputClassCode" class="form-input" placeholder="Ví dụ: ITBA-K25A" required autocomplete="organization">
+            </div>
+          </div>
+
+          <div class="error-message" id="loginError"></div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="btnStartQuiz" style="margin-top: 10px;">
+            Bắt đầu làm bài thi
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <!-- ===================================================
+         MÀN HÌNH 2: KHÔNG GIAN THI TRỰC TUYẾN (QUIZ ARENA)
+         =================================================== -->
+    <main class="quiz-screen" id="screenQuiz">
+      <!-- Thanh thông tin đầu trang bài thi -->
+      <div class="quiz-header">
+        <div class="candidate-badge" id="candidateInfoBadge">
+          <div class="candidate-avatar" id="candidateAvatar">BA</div>
+          <div>
+            <div class="candidate-name" id="displayCandidateName">Nguyễn Văn An</div>
+            <div class="candidate-class" id="displayCandidateClass">Lớp: ITBA-K25</div>
+          </div>
+        </div>
+
+        <!-- Huy hiệu cảnh báo vi phạm trực tiếp (Live violation tracker) -->
+        <div class="violation-live-badge" id="quizViolationBadge" style="display: none;" title="Số lần hệ thống ghi nhận rời tab hoặc chụp màn hình">
+          <span class="pulse-dot"></span>
+          <span id="quizViolationBadgeText">Cảnh báo rời tab: 0 lần</span>
+        </div>
+
+        <!-- Bộ đếm ngược 60 giây per question -->
+        <div class="timer-container" id="timerContainer">
+          <svg class="timer-circle-svg" viewBox="0 0 36 36">
+            <circle class="timer-circle-bg" cx="18" cy="18" r="16" />
+            <circle class="timer-circle-progress" id="timerCircleProgress" cx="18" cy="18" r="16" pathLength="100" />
+          </svg>
+          <div class="timer-text-wrap">
+            <span class="timer-label">Thời gian còn lại</span>
+            <span class="timer-digits" id="timerDigits">01:00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thanh tiến trình câu hỏi -->
+      <div class="progress-bar-wrapper">
+        <div class="progress-meta">
+          <span id="progressText">Câu 1 / 20</span>
+          <span id="progressPercent">5%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <!-- Hộp nội dung câu hỏi (Chống copy) -->
+      <section class="glass-card question-box no-copy" id="questionCard">
+        <div class="question-meta-row">
+          <span class="level-badge easy" id="questionLevelBadge">Dễ (1đ)</span>
+          <span class="topic-tag" id="questionTopicTag">SDLC & Vai trò BA</span>
+          <span class="anti-copy-pill" id="antiCopyBadge" title="Nội dung câu hỏi được bảo vệ chống sao chép trong lúc thi">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            Chống copy
+          </span>
+          <span class="question-number-pill" id="questionNumberPill">Câu hỏi 1 trên 20</span>
+        </div>
+
+        <div class="question-content" id="questionContent">
+          Đang tải nội dung câu hỏi...
+        </div>
+
+        <!-- Đoạn code snippet (nếu có trong câu hỏi SQL) -->
+        <pre class="code-block-snippet" id="questionCodeSnippet" style="display: none;"></pre>
+
+        <!-- 4 Lựa chọn đáp án A, B, C, D -->
+        <div class="options-grid" id="optionsContainer">
+          <!-- Tạo tự động bởi JavaScript -->
+        </div>
+      </section>
+
+      <!-- Thanh điều hướng và thông báo -->
+      <div class="quiz-actions">
+        <div class="auto-skip-notice">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          Hệ thống tự động chuyển câu khi đồng hồ về 00:00
+        </div>
+
+        <button type="button" class="btn btn-primary" id="btnNextQuestion">
+          Câu tiếp theo
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+    </main>
+
+    <!-- ===================================================
+         MÀN HÌNH 3: BÁO CÁO KẾT QUẢ & REVIEW CHI TIẾT
+         =================================================== -->
+    <main class="result-screen" id="screenResult">
+      <section class="glass-card result-card-main">
+        <h2 class="result-title">Kết Quả Đánh Giá Năng Lực</h2>
+        <p class="result-subtitle">
+          Thí sinh: <strong id="resStudentName">Nguyễn Văn An</strong> • Mã lớp: <strong id="resClassCode">ITBA-K25</strong>
+        </p>
+
+        <!-- Vòng tròn hiển thị điểm số -->
+        <div class="score-circle-wrapper">
+          <svg class="score-circle-svg" viewBox="0 0 100 100">
+            <circle class="score-circle-bg" cx="50" cy="50" r="45" />
+            <circle class="score-circle-bar" id="scoreCircleBar" cx="50" cy="50" r="45" />
+          </svg>
+          <div class="score-circle-content">
+            <div class="score-number" id="resScoreNumber">0</div>
+            <div class="score-max">/ 20 Điểm</div>
+          </div>
+        </div>
+
+        <div class="score-badge-rank rank-excellent" id="resRankBadge">
+          🏆 XUẤT SẮC - ĐẠT CHUẨN ITBA JUNIOR
+        </div>
+
+        <!-- Bảng thống kê chi tiết theo độ khó -->
+        <div class="stat-summary-grid">
+          <div class="stat-item">
+            <div class="stat-item-label">Tổng câu đúng</div>
+            <div class="stat-item-value" id="resCorrectCount">0 / 20 (0%)</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-item-label">Cấp độ Dễ (10 câu)</div>
+            <div class="stat-item-value" id="resEasyCorrect" style="color: #34d399;">0 / 10</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-item-label">Cấp độ Khá (5 câu)</div>
+            <div class="stat-item-value" id="resMediumCorrect" style="color: #fbbf24;">0 / 5</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-item-label">Cấp độ Khó (5 câu)</div>
+            <div class="stat-item-value" id="resHardCorrect" style="color: #fb7185;">0 / 5</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-item-label">Thời gian hoàn thành</div>
+            <div class="stat-item-value" id="resDuration">0 phút</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-item-label">Rời tab / Nghi vấn chụp ảnh</div>
+            <div class="stat-item-value" id="resViolationCount" style="color: #facc15;">0 lần</div>
+          </div>
+        </div>
+
+        <!-- Trạng thái đồng bộ Google Sheet -->
+        <div class="sync-status-box success" id="syncStatusBox">
+          ✓ Dữ liệu kết quả đã được gửi lên Google Sheet thành công!
+        </div>
+
+        <!-- Nút thao tác -->
+        <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+          <button type="button" class="btn btn-primary" id="btnRestartTest">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/>
+              <path d="M21 3v5h-5"/>
+              <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/>
+              <path d="M8 16H3v5"/>
+            </svg>
+            Làm bài thi mới
+          </button>
+          <button type="button" class="btn btn-secondary" id="btnExportCsv">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Tải file kết quả (CSV)
+          </button>
+        </div>
+      </section>
+
+      <!-- Phần xem lại lời giải chi tiết cả 20 câu -->
+      <section class="review-section">
+        <div class="review-section-header">
+          <h3 class="review-section-title">Xem Lại Chi Tiết & Giải Thích Đáp Án</h3>
+          <span style="font-size: 0.85rem; color: var(--text-muted);">20 câu hỏi vừa làm</span>
+        </div>
+
+        <div class="review-list" id="reviewList">
+          <!-- Tạo tự động bởi JS -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===================================================
+       MODAL CẤU HÌNH KẾT NỐI GOOGLE SHEETS
+       =================================================== -->
+  <div class="modal-backdrop" id="modalConfig" role="dialog" aria-modal="true" aria-labelledby="modalConfigTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalConfigTitle">Cài Đặt Kết Nối Google Sheet</h3>
+        <button type="button" class="modal-close" id="btnCloseConfig" aria-label="Đóng">&times;</button>
+      </div>
+
+      <div class="step-box">
+        <div class="step-title">1. Thiết lập trên Google Sheet của bạn (Chỉ mất 1 phút):</div>
+        <ol class="step-list">
+          <li>Tạo 1 Google Sheet mới trên Google Drive của bạn.</li>
+          <li>Chọn menu <strong>Tiện ích mở rộng (Extensions)</strong> &gt; <strong>Apps Script</strong>.</li>
+          <li>Dán đoạn mã script dưới đây vào và nhấn Lưu (Ctrl+S).</li>
+          <li>Nhấn <strong>Triển khai (Deploy)</strong> &gt; <strong>Tùy chọn triển khai mới (New deployment)</strong>.</li>
+          <li>Chọn loại <strong>Ứng dụng web (Web app)</strong>, thiết lập <em>"Ai có quyền truy cập" (Who has access)</em> thành <strong>Bất kỳ ai (Anyone)</strong>.</li>
+          <li>Nhấn Triển khai và sao chép <strong>URL ứng dụng web</strong> dán vào ô bên dưới.</li>
+        </ol>
+
+        <div class="code-copy-card">
+          <button type="button" class="btn-copy-code" id="btnCopyScriptCode">Sao chép mã</button>
+          <pre id="sampleCodeBlock">function doPost(e) {
+  var lock = LockService.getScriptLock();
+  lock.tryLock(10000);
+  try {
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+    var headers = ["Thời gian nộp", "Họ và tên", "Mã lớp", "Điểm số", "Số câu đúng", "Tỷ lệ %", "Số câu Dễ", "Số câu Khá", "Số câu Khó", "Rời tab / Nghi vấn chụp ảnh", "Thời gian làm bài", "Chi tiết bài thi"];
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow(headers);
+    } else if (sheet.getRange(1, 10).getValue().toString().trim() === "Thời gian làm bài") {
+      sheet.insertColumnBefore(10);
+      sheet.getRange(1, 10).setValue("Rời tab / Nghi vấn chụp ảnh");
+    }
+    var data = (e.postData && e.postData.contents) ? JSON.parse(e.postData.contents) : e.parameter;
+    sheet.appendRow([
+      data.submittedAt, data.studentName, data.classCode, data.score,
+      data.correctCount + "/20", data.percentage + "%",
+      data.easyCorrect + "/10", data.mediumCorrect + "/5", data.hardCorrect + "/5",
+      data.violations || (data.violationCount + " lần"),
+      data.duration, data.details
+    ]);
+    return ContentService.createTextOutput(JSON.stringify({result: "success"})).setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    lock.releaseLock();
+  }
+}</pre>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="inputWebhookUrl" class="form-label">
+          URL Web App Google Apps Script của bạn:
+        </label>
+        <input type="url" id="inputWebhookUrl" class="form-input" style="padding-left: 16px;" placeholder="https://script.google.com/macros/s/.../exec">
+      </div>
+
+      <div id="webhookSaveNotice" style="display: none; color: #34d399; font-size: 0.88rem; margin-bottom: 12px; font-weight: 600;">
+        ✓ Đã lưu cài đặt Webhook URL thành công!
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 12px;">
+        <button type="button" class="btn btn-primary" id="btnSaveWebhook">
+          Lưu Cài Đặt
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Thông báo chống sao chép (Anti-copy warning toast) -->
+  <div class="anti-copy-toast" id="antiCopyToast" role="alert" aria-live="polite">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <circle cx="12" cy="12" r="10"/>
+      <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+    </svg>
+    <span id="antiCopyToastMsg">Nội dung câu hỏi được bảo vệ chống sao chép trong quá trình làm bài!</span>
+  </div>
+
+  <!-- Màn che bảo mật chống chụp ảnh màn hình / Rời tab / Snipping Tool -->
+  <div class="screen-privacy-shield" id="screenPrivacyShield" role="alertdialog" aria-modal="true">
+    <div class="shield-icon-box">🛡️</div>
+    <h2 class="shield-title">MÀN HÌNH BẢO MẬT ĐÃ ĐƯỢC KÍCH HOẠT</h2>
+    <p class="shield-desc">
+      Hệ thống phát hiện bạn vừa rời khỏi màn hình làm bài, chuyển ứng dụng hoặc kích hoạt công cụ chụp ảnh màn hình (Snipping Tool / Phím chụp). Toàn bộ nội dung câu hỏi tạm thời được bảo vệ để đảm bảo tính minh bạch.
+    </p>
+    <div class="shield-violation-count" id="shieldViolationCount">
+      ⚠️ Số lần ghi nhận rời màn hình: 1 lần
+    </div>
+    <button type="button" class="shield-btn" id="btnResumeQuiz">
+      Quay lại tiếp tục làm bài
+    </button>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/questions.js?v=20260918_3"></script>
+  <script src="js/google-sheet-sync.js?v=20260918_3"></script>
+  <script src="js/app.js?v=20260918_3"></script>
+</body>
+</html>
