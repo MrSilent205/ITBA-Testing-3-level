@@ -2,17 +2,24 @@
  * MODULE ĐỒNG BỘ KẾT QUẢ VỚI GOOGLE SHEETS & LƯU TRỮ DỰ PHÒNG
  */
 
+// =========================================================================
+// CẤU HÌNH HARDCODE GOOGLE APPS SCRIPT WEB APP URL
+// Dán URL Web App của bạn (có dạng https://script.google.com/macros/s/AKfycb.../exec) vào đây.
+// Khi triển khai lên Vercel, link này sẽ được gọi tự động ngầm bên dưới cho mọi thí sinh.
+// =========================================================================
+const HARDCODED_WEBHOOK_URL = "";
+
 const STORAGE_KEY_WEBHOOK = "itba_google_sheet_webhook_url";
 const STORAGE_KEY_HISTORY = "itba_test_history";
 
 class GoogleSheetSync {
   constructor() {
-    this.webhookUrl = localStorage.getItem(STORAGE_KEY_WEBHOOK) || "";
+    this.webhookUrl = HARDCODED_WEBHOOK_URL || localStorage.getItem(STORAGE_KEY_WEBHOOK) || "";
   }
 
   // Lấy URL hiện tại
   getWebhookUrl() {
-    return this.webhookUrl;
+    return HARDCODED_WEBHOOK_URL || this.webhookUrl;
   }
 
   // Cập nhật URL Webhook

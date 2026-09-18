@@ -29,15 +29,6 @@
           <p id="appSubtitle">Đánh giá năng lực Business Analysis 3 Cấp độ</p>
         </div>
       </div>
-      <div class="nav-actions">
-        <button type="button" class="btn-icon" id="btnOpenConfig" title="Cấu hình Google Sheets kết nối">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
-          </svg>
-          <span>Kết nối Google Sheet</span>
-        </button>
-      </div>
     </header>
 
     <!-- ===================================================
@@ -306,75 +297,7 @@
     </main>
   </div>
 
-  <!-- ===================================================
-       MODAL CẤU HÌNH KẾT NỐI GOOGLE SHEETS
-       =================================================== -->
-  <div class="modal-backdrop" id="modalConfig" role="dialog" aria-modal="true" aria-labelledby="modalConfigTitle">
-    <div class="modal-dialog">
-      <div class="modal-header">
-        <h3 class="modal-title" id="modalConfigTitle">Cài Đặt Kết Nối Google Sheet</h3>
-        <button type="button" class="modal-close" id="btnCloseConfig" aria-label="Đóng">&times;</button>
-      </div>
 
-      <div class="step-box">
-        <div class="step-title">1. Thiết lập trên Google Sheet của bạn (Chỉ mất 1 phút):</div>
-        <ol class="step-list">
-          <li>Tạo 1 Google Sheet mới trên Google Drive của bạn.</li>
-          <li>Chọn menu <strong>Tiện ích mở rộng (Extensions)</strong> &gt; <strong>Apps Script</strong>.</li>
-          <li>Dán đoạn mã script dưới đây vào và nhấn Lưu (Ctrl+S).</li>
-          <li>Nhấn <strong>Triển khai (Deploy)</strong> &gt; <strong>Tùy chọn triển khai mới (New deployment)</strong>.</li>
-          <li>Chọn loại <strong>Ứng dụng web (Web app)</strong>, thiết lập <em>"Ai có quyền truy cập" (Who has access)</em> thành <strong>Bất kỳ ai (Anyone)</strong>.</li>
-          <li>Nhấn Triển khai và sao chép <strong>URL ứng dụng web</strong> dán vào ô bên dưới.</li>
-        </ol>
-
-        <div class="code-copy-card">
-          <button type="button" class="btn-copy-code" id="btnCopyScriptCode">Sao chép mã</button>
-          <pre id="sampleCodeBlock">function doPost(e) {
-  var lock = LockService.getScriptLock();
-  lock.tryLock(10000);
-  try {
-    var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-    var headers = ["Thời gian nộp", "Họ và tên", "Mã lớp", "Điểm số", "Số câu đúng", "Tỷ lệ %", "Số câu Dễ", "Số câu Khá", "Số câu Khó", "Rời tab / Nghi vấn chụp ảnh", "Thời gian làm bài", "Chi tiết bài thi"];
-    if (sheet.getLastRow() === 0) {
-      sheet.appendRow(headers);
-    } else if (sheet.getRange(1, 10).getValue().toString().trim() === "Thời gian làm bài") {
-      sheet.insertColumnBefore(10);
-      sheet.getRange(1, 10).setValue("Rời tab / Nghi vấn chụp ảnh");
-    }
-    var data = (e.postData && e.postData.contents) ? JSON.parse(e.postData.contents) : e.parameter;
-    sheet.appendRow([
-      data.submittedAt, data.studentName, data.classCode, data.score,
-      data.correctCount + "/20", data.percentage + "%",
-      data.easyCorrect + "/10", data.mediumCorrect + "/5", data.hardCorrect + "/5",
-      data.violations || (data.violationCount + " lần"),
-      data.duration, data.details
-    ]);
-    return ContentService.createTextOutput(JSON.stringify({result: "success"})).setMimeType(ContentService.MimeType.JSON);
-  } finally {
-    lock.releaseLock();
-  }
-}</pre>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label for="inputWebhookUrl" class="form-label">
-          URL Web App Google Apps Script của bạn:
-        </label>
-        <input type="url" id="inputWebhookUrl" class="form-input" style="padding-left: 16px;" placeholder="https://script.google.com/macros/s/.../exec">
-      </div>
-
-      <div id="webhookSaveNotice" style="display: none; color: #34d399; font-size: 0.88rem; margin-bottom: 12px; font-weight: 600;">
-        ✓ Đã lưu cài đặt Webhook URL thành công!
-      </div>
-
-      <div style="display: flex; justify-content: flex-end; gap: 12px;">
-        <button type="button" class="btn btn-primary" id="btnSaveWebhook">
-          Lưu Cài Đặt
-        </button>
-      </div>
-    </div>
-  </div>
 
   <!-- Thông báo chống sao chép (Anti-copy warning toast) -->
   <div class="anti-copy-toast" id="antiCopyToast" role="alert" aria-live="polite">
