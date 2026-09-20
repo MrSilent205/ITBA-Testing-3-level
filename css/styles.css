@@ -1,55 +1,70 @@
-/* ===================================================
-   ITBA JUNIOR KNOWLEDGE TEST - PREMIUM EDTECH THEME
-   =================================================== */
-
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+/* =========================================================================
+   ITBA JUNIOR KNOWLEDGE ASSESSMENT - ASTRYX DESIGN SYSTEM THEME
+   Inspired by Astryx by Meta Platforms (https://astryx.atmeta.com/components)
+   Key Characteristics: Figtree Font, Capsule Pills (9999px), 16px Rounded Cards,
+   Obsidian Dark Palette, Crisp Micro-borders (1px solid rgba(255,255,255,0.08)),
+   and Astryx SelectableCard Interaction States.
+   ========================================================================= */
 
 :root {
-  /* Color Palette - Modern Deep Indigo & Slate */
-  --bg-primary: #0b0f19;
-  --bg-secondary: #111827;
-  --bg-card: rgba(17, 24, 39, 0.75);
-  --bg-card-hover: rgba(31, 41, 55, 0.8);
-  --bg-glass: rgba(255, 255, 255, 0.03);
-  
-  --border-color: rgba(255, 255, 255, 0.08);
-  --border-glow: rgba(99, 102, 241, 0.35);
-  
-  --primary: #6366f1;
-  --primary-hover: #4f46e5;
-  --primary-glow: rgba(99, 102, 241, 0.4);
-  --primary-light: #e0e7ff;
-  
-  --emerald: #10b981;
-  --emerald-bg: rgba(16, 185, 129, 0.12);
-  --emerald-border: rgba(16, 185, 129, 0.3);
-  
-  --amber: #f59e0b;
-  --amber-bg: rgba(245, 158, 11, 0.12);
-  --amber-border: rgba(245, 158, 11, 0.3);
-  
-  --rose: #f43f5e;
-  --rose-bg: rgba(244, 63, 94, 0.12);
-  --rose-border: rgba(244, 63, 94, 0.3);
-  
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
-  --text-subtle: #64748b;
-  
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --radius-full: 9999px;
-  
-  --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
-  --shadow-glow: 0 0 35px rgba(99, 102, 241, 0.25);
-  --shadow-rose: 0 0 30px rgba(244, 63, 94, 0.35);
+  /* Astryx Typography */
+  --font-family: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
 
-  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-smooth: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  /* Astryx Obsidian Palette */
+  --astryx-bg: #0d0f12;
+  --astryx-bg-subtle: #12141a;
+  --astryx-surface: #16181f;
+  --astryx-surface-elevated: #1e222d;
+  --astryx-surface-hover: rgba(255, 255, 255, 0.05);
+  --astryx-surface-active: rgba(255, 255, 255, 0.08);
+
+  /* Astryx Borders */
+  --astryx-border: rgba(255, 255, 255, 0.08);
+  --astryx-border-hover: rgba(255, 255, 255, 0.18);
+  --astryx-border-focus: rgba(99, 102, 241, 0.6);
+
+  /* Astryx Brand Accent (Indigo / Meta Violet) */
+  --astryx-brand: #6366f1;
+  --astryx-brand-hover: #4f46e5;
+  --astryx-brand-subtle: rgba(99, 102, 241, 0.14);
+  --astryx-brand-glow: rgba(99, 102, 241, 0.3);
+
+  /* Astryx Semantic Colors */
+  --astryx-emerald: #10b981;
+  --astryx-emerald-bg: rgba(16, 185, 129, 0.12);
+  --astryx-emerald-border: rgba(16, 185, 129, 0.25);
+
+  --astryx-amber: #f59e0b;
+  --astryx-amber-bg: rgba(245, 158, 11, 0.12);
+  --astryx-amber-border: rgba(245, 158, 11, 0.25);
+
+  --astryx-rose: #f43f5e;
+  --astryx-rose-bg: rgba(244, 63, 94, 0.14);
+  --astryx-rose-border: rgba(244, 63, 94, 0.3);
+
+  /* Astryx Text Hierarchy */
+  --astryx-text-primary: #f3f4f6;
+  --astryx-text-secondary: #9ca3af;
+  --astryx-text-muted: #6b7280;
+
+  /* Astryx Shape Language */
+  --astryx-radius-pill: 9999px;
+  --astryx-radius-card: 16px;
+  --astryx-radius-inner: 12px;
+  --astryx-radius-sm: 8px;
+
+  /* Astryx Shadows */
+  --astryx-shadow-card: 0 4px 20px -2px rgba(0, 0, 0, 0.4), 0 2px 6px -1px rgba(0, 0, 0, 0.3);
+  --astryx-shadow-elevated: 0 12px 32px -4px rgba(0, 0, 0, 0.6), 0 4px 12px -2px rgba(0, 0, 0, 0.4);
+  --astryx-shadow-brand: 0 0 24px rgba(99, 102, 241, 0.25);
+
+  /* Smooth Transitions */
+  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Base Reset & Typography */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -57,60 +72,54 @@
 }
 
 body {
-  font-family: 'Be Vietnam Pro', 'Plus Jakarta Sans', sans-serif;
-  background-color: var(--bg-primary);
-  color: var(--text-main);
+  font-family: var(--font-family);
+  background-color: var(--astryx-bg);
+  color: var(--astryx-text-primary);
   min-height: 100vh;
   line-height: 1.6;
   overflow-x: hidden;
   position: relative;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Background Ambient Lighting */
-body::before, body::after {
+/* Subtle Ambient Background Mesh */
+body::before {
   content: '';
   position: fixed;
-  border-radius: 50%;
-  filter: blur(120px);
+  top: -150px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 900px;
+  height: 450px;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(99, 102, 241, 0.12) 0%, transparent 100%);
   pointer-events: none;
   z-index: 0;
 }
-body::before {
-  top: -10%;
-  left: 15%;
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.15), transparent 70%);
-}
-body::after {
-  bottom: -10%;
-  right: 15%;
-  width: 450px;
-  height: 450px;
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.1), transparent 70%);
-}
 
 .container {
-  max-width: 960px;
+  max-width: 920px;
   margin: 0 auto;
-  padding: 24px 20px 60px;
+  padding: 20px 20px 60px;
   position: relative;
   z-index: 1;
 }
 
-/* Top Navigation Bar */
+/* =========================================================================
+   ASTRYX APP SHELL: TOP NAVIGATION
+   ========================================================================= */
 .navbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 24px;
-  background: rgba(17, 24, 39, 0.6);
+  padding: 12px 20px;
+  margin-bottom: 28px;
+  background: rgba(22, 24, 31, 0.7);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
-  margin-bottom: 32px;
-  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--astryx-border);
+  border-radius: var(--astryx-radius-pill);
+  box-shadow: var(--astryx-shadow-card);
 }
 
 .logo-group {
@@ -120,220 +129,216 @@ body::after {
 }
 
 .logo-badge {
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-md);
-  background: linear-gradient(135deg, #6366f1, #3b82f6);
+  width: 36px;
+  height: 36px;
+  border-radius: var(--astryx-radius-pill);
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.95rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 800;
-  font-size: 1.15rem;
-  color: #fff;
-  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+  letter-spacing: -0.02em;
+  box-shadow: 0 2px 10px rgba(99, 102, 241, 0.4);
 }
 
 .logo-text h1 {
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   font-weight: 700;
-  letter-spacing: -0.01em;
-  background: linear-gradient(to right, #ffffff, #cbd5e1);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--astryx-text-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 
 .logo-text p {
-  font-size: 0.8rem;
-  color: var(--text-muted);
-}
-
-.nav-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.btn-icon {
-  background: var(--bg-glass);
-  border: 1px solid var(--border-color);
-  color: var(--text-muted);
-  border-radius: var(--radius-md);
-  padding: 8px 14px;
-  font-size: 0.85rem;
+  font-size: 0.78rem;
+  color: var(--astryx-text-secondary);
   font-weight: 500;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  cursor: pointer;
-  transition: all var(--transition-fast);
-}
-.btn-icon:hover {
-  background: var(--bg-card-hover);
-  color: var(--text-main);
-  border-color: var(--border-glow);
 }
 
-/* Base Button Styles */
+/* =========================================================================
+   ASTRYX BUTTONS (Capsule Pills 9999px)
+   ========================================================================= */
 .btn {
-  font-family: inherit;
-  font-weight: 600;
-  font-size: 0.95rem;
-  padding: 12px 24px;
-  border-radius: var(--radius-md);
-  border: none;
-  cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  transition: all var(--transition-smooth);
+  font-family: var(--font-family);
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 11px 24px;
+  border-radius: var(--astryx-radius-pill);
+  border: 1px solid transparent;
+  cursor: pointer;
   text-decoration: none;
+  transition: all var(--transition-fast);
+  outline: none;
+  white-space: nowrap;
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+  background: #6366f1;
   color: #ffffff;
-  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 2px 12px rgba(99, 102, 241, 0.35);
 }
 .btn-primary:hover {
-  background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(99, 102, 241, 0.45);
+  background: #4f46e5;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 18px rgba(99, 102, 241, 0.45);
 }
 .btn-primary:active {
   transform: translateY(0);
 }
 
 .btn-secondary {
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--text-main);
-  border: 1px solid var(--border-color);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--astryx-text-primary);
+  border: 1px solid var(--astryx-border);
 }
 .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: var(--border-glow);
+  background: var(--astryx-surface-hover);
+  border-color: var(--astryx-border-hover);
+  transform: translateY(-1px);
+}
+
+.btn-lg {
+  padding: 13px 28px;
+  font-size: 1rem;
+  font-weight: 700;
 }
 
 .btn-block {
   width: 100%;
 }
 
-/* Card Container */
+/* =========================================================================
+   ASTRYX CARD COMPONENT (16px Rounded Rectangles)
+   ========================================================================= */
 .glass-card {
-  background: var(--bg-card);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md);
-  overflow: hidden;
-  transition: border-color var(--transition-smooth);
+  background: var(--astryx-surface);
+  border: 1px solid var(--astryx-border);
+  border-radius: var(--astryx-radius-card);
+  box-shadow: var(--astryx-shadow-card);
+  padding: 28px;
+  transition: border-color var(--transition-fast);
 }
 
-/* ===================================================
-   SCREEN 1: LOGIN / WELCOME
-   =================================================== */
+/* =========================================================================
+   MÀN HÌNH 1: ĐĂNG NHẬP & THỂ LỆ (LOGIN SCREEN)
+   ========================================================================= */
 .login-screen {
-  display: block;
+  animation: fadeIn 0.3s ease-out;
 }
 
 .hero-banner {
   text-align: center;
-  margin-bottom: 32px;
+  margin-bottom: 28px;
 }
 
 .badge-tag {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 14px;
-  border-radius: var(--radius-full);
-  font-size: 0.8rem;
+  padding: 5px 14px;
+  border-radius: var(--astryx-radius-pill);
+  font-size: 0.78rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 16px;
+  letter-spacing: 0.02em;
+  margin-bottom: 12px;
 }
 .badge-tag.indigo {
-  background: rgba(99, 102, 241, 0.15);
-  color: #818cf8;
+  background: var(--astryx-brand-subtle);
+  color: #a5b4fc;
   border: 1px solid rgba(99, 102, 241, 0.3);
 }
 
 .hero-title {
-  font-size: 2.2rem;
+  font-size: 2rem;
   font-weight: 800;
-  line-height: 1.25;
-  margin-bottom: 12px;
-  background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 50%, #94a3b8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #ffffff;
+  letter-spacing: -0.03em;
+  margin-bottom: 8px;
 }
 
 .hero-desc {
-  font-size: 1rem;
-  color: var(--text-muted);
-  max-width: 620px;
+  font-size: 0.95rem;
+  color: var(--astryx-text-secondary);
+  max-width: 600px;
   margin: 0 auto;
 }
 
-/* Info Grid Pills */
-.info-rules-grid {
+/* 4 Thẻ quy chuẩn thể lệ dạng Astryx Grid */
+.info-rules-grid, .rules-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 16px;
-  margin-bottom: 32px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
 }
 
 .rule-card {
   background: rgba(255, 255, 255, 0.02);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  padding: 18px;
-  text-align: center;
-  transition: transform var(--transition-fast);
+  border: 1px solid var(--astryx-border);
+  border-radius: var(--astryx-radius-inner);
+  padding: 16px;
+  transition: all var(--transition-fast);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 .rule-card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(99, 102, 241, 0.3);
+  background: var(--astryx-surface-hover);
+  border-color: var(--astryx-border-hover);
+  transform: translateY(-1px);
 }
 
 .rule-icon {
-  font-size: 1.6rem;
-  margin-bottom: 8px;
-}
-.rule-number {
-  font-size: 1.3rem;
-  font-weight: 700;
-  color: var(--text-main);
-  margin-bottom: 4px;
-}
-.rule-text {
-  font-size: 0.8rem;
-  color: var(--text-muted);
+  width: 38px;
+  height: 38px;
+  border-radius: var(--astryx-radius-pill);
+  background: rgba(99, 102, 241, 0.12);
+  border: 1px solid rgba(99, 102, 241, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+  font-size: 1.15rem;
 }
 
-/* Login Form */
+.rule-number {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--astryx-text-primary);
+  margin-bottom: 4px;
+}
+
+.rule-text {
+  font-size: 0.8rem;
+  color: var(--astryx-text-secondary);
+  line-height: 1.45;
+}
+
+/* Khung form đăng nhập */
 .login-form-wrapper {
   max-width: 480px;
   margin: 0 auto;
-  padding: 32px;
 }
 
 .form-group {
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 .form-label {
   display: block;
-  font-size: 0.88rem;
+  font-size: 0.82rem;
   font-weight: 600;
-  color: var(--text-main);
-  margin-bottom: 8px;
+  color: var(--astryx-text-secondary);
+  margin-bottom: 6px;
 }
-
-.form-label span.required {
-  color: var(--rose);
+.form-label .required {
+  color: var(--astryx-rose);
 }
 
 .input-icon-wrapper {
@@ -344,275 +349,319 @@ body::after {
 
 .input-icon {
   position: absolute;
-  left: 16px;
-  color: var(--text-subtle);
-  font-size: 1.1rem;
+  left: 14px;
+  font-size: 0.95rem;
   pointer-events: none;
+  opacity: 0.7;
 }
 
+/* Astryx TextInput */
 .form-input {
   width: 100%;
-  padding: 14px 16px 14px 46px;
-  background: rgba(15, 23, 42, 0.6);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  color: var(--text-main);
-  font-family: inherit;
-  font-size: 0.95rem;
+  font-family: var(--font-family);
+  font-size: 0.92rem;
+  padding: 11px 16px 11px 40px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--astryx-border);
+  border-radius: var(--astryx-radius-inner);
+  color: var(--astryx-text-primary);
   transition: all var(--transition-fast);
+  outline: none;
+}
+.form-input:hover {
+  border-color: var(--astryx-border-hover);
 }
 .form-input:focus {
-  outline: none;
-  border-color: var(--primary);
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--astryx-brand);
   box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
-  background: rgba(15, 23, 42, 0.8);
 }
 .form-input::placeholder {
-  color: var(--text-subtle);
+  color: var(--astryx-text-muted);
 }
 
 .error-message {
-  color: var(--rose);
+  background: var(--astryx-rose-bg);
+  border: 1px solid var(--astryx-rose-border);
+  color: #fecdd3;
+  padding: 8px 14px;
+  border-radius: var(--astryx-radius-sm);
   font-size: 0.82rem;
-  margin-top: 6px;
+  margin-bottom: 14px;
   display: none;
 }
 
-/* ===================================================
-   SCREEN 2: TEST ARENA (ACTIVE QUIZ)
-   =================================================== */
+/* =========================================================================
+   MÀN HÌNH 2: ĐẤU TRƯỜNG LÀM BÀI (QUIZ ARENA)
+   ========================================================================= */
 .quiz-screen {
   display: none;
+  animation: fadeIn 0.3s ease-out;
 }
 
-/* Quiz Top Info Bar */
+/* Header bài thi */
 .quiz-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 20px;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.candidate-badge {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: rgba(255, 255, 255, 0.04);
-  padding: 8px 16px;
-  border-radius: var(--radius-full);
-  border: 1px solid var(--border-color);
-}
-.candidate-avatar {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #6366f1, #8b5cf6);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
-  font-size: 0.85rem;
-  color: #fff;
-}
-.candidate-name {
-  font-weight: 600;
-  font-size: 0.9rem;
-}
-.candidate-class {
-  color: var(--text-muted);
-  font-size: 0.8rem;
-}
-
-/* Circular & Bar Countdown Timer */
-.timer-container {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  background: rgba(15, 23, 42, 0.8);
-  padding: 8px 18px;
-  border-radius: var(--radius-full);
-  border: 1px solid var(--border-color);
-  box-shadow: var(--shadow-sm);
-  transition: all var(--transition-fast);
-}
-
-.timer-circle-svg {
-  width: 38px;
-  height: 38px;
-  transform: rotate(-90deg);
-}
-.timer-circle-bg {
-  fill: none;
-  stroke: rgba(255, 255, 255, 0.08);
-  stroke-width: 3.5;
-}
-.timer-circle-progress {
-  fill: none;
-  stroke: var(--primary);
-  stroke-width: 3.5;
-  stroke-linecap: round;
-  stroke-dasharray: 100;
-  stroke-dashoffset: 0;
-  transition: stroke-dashoffset 1s linear, stroke 0.3s ease;
-}
-
-.timer-text-wrap {
-  display: flex;
-  flex-direction: column;
-}
-.timer-label {
-  font-size: 0.68rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--text-subtle);
-  font-weight: 600;
-}
-.timer-digits {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--text-main);
-  letter-spacing: 0.05em;
-  transition: color 0.3s ease;
-}
-
-/* Timer Warning / Danger States */
-.timer-container.warning {
-  border-color: var(--amber-border);
-  box-shadow: 0 0 15px rgba(245, 158, 11, 0.2);
-}
-.timer-container.warning .timer-circle-progress {
-  stroke: var(--amber);
-}
-.timer-container.warning .timer-digits {
-  color: var(--amber);
-}
-
-.timer-container.danger {
-  border-color: var(--rose-border);
-  box-shadow: var(--shadow-rose);
-  animation: pulse-danger 1s infinite alternate;
-}
-.timer-container.danger .timer-circle-progress {
-  stroke: var(--rose);
-}
-.timer-container.danger .timer-digits {
-  color: var(--rose);
-}
-
-@keyframes pulse-danger {
-  0% { transform: scale(1); }
-  100% { transform: scale(1.03); }
-}
-
-/* Progress Bar */
-.progress-bar-wrapper {
-  margin-bottom: 24px;
-}
-.progress-meta {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.82rem;
-  color: var(--text-muted);
-  margin-bottom: 8px;
-  font-weight: 500;
-}
-.progress-track {
-  height: 6px;
-  background: rgba(255, 255, 255, 0.06);
-  border-radius: var(--radius-full);
-  overflow: hidden;
-}
-.progress-fill {
-  height: 100%;
-  width: 5%;
-  background: linear-gradient(90deg, #6366f1, #38bdf8);
-  border-radius: var(--radius-full);
-  transition: width 0.4s ease;
-}
-
-/* Question Presentation Box (Chống copy) */
-.question-box {
-  padding: 32px;
-  margin-bottom: 24px;
-  position: relative;
-  min-height: 380px;
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
-  user-select: none;
-  -webkit-touch-callout: none;
-}
-
-.question-meta-row {
-  display: flex;
-  align-items: center;
   gap: 12px;
   margin-bottom: 18px;
   flex-wrap: wrap;
 }
 
+/* Thí sinh Profile Chip */
+.candidate-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--astryx-surface);
+  border: 1px solid var(--astryx-border);
+  padding: 5px 14px 5px 6px;
+  border-radius: var(--astryx-radius-pill);
+}
+
+.candidate-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--astryx-radius-pill);
+  background: linear-gradient(135deg, #6366f1, #38bdf8);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.candidate-name {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--astryx-text-primary);
+  line-height: 1.2;
+}
+
+.candidate-class {
+  font-size: 0.72rem;
+  color: var(--astryx-text-secondary);
+}
+
+/* Huy hiệu cảnh báo vi phạm trực tiếp */
+.violation-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--astryx-rose-bg);
+  border: 1px solid var(--astryx-rose-border);
+  color: #fb7185;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: var(--astryx-radius-pill);
+  animation: pulse-danger 1.5s infinite alternate;
+}
+
+.pulse-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fb7185;
+  box-shadow: 0 0 6px #fb7185;
+}
+
+/* Bộ đếm ngược 60s dạng Astryx Capsule Pill */
+.timer-container {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--astryx-surface);
+  border: 1px solid var(--astryx-border);
+  padding: 6px 14px 6px 8px;
+  border-radius: var(--astryx-radius-pill);
+  box-shadow: var(--astryx-shadow-card);
+  transition: all var(--transition-fast);
+}
+
+.timer-circle-svg {
+  width: 26px;
+  height: 26px;
+  transform: rotate(-90deg);
+}
+
+.timer-circle-bg {
+  stroke: rgba(255, 255, 255, 0.1);
+  stroke-width: 4;
+  fill: none;
+}
+
+.timer-circle-progress {
+  stroke: #6366f1;
+  stroke-width: 4;
+  stroke-linecap: round;
+  fill: none;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.9s linear, stroke 0.3s;
+}
+
+.timer-text-wrap {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.timer-label {
+  font-size: 0.65rem;
+  color: var(--astryx-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+}
+
+.timer-digits {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--astryx-text-primary);
+  letter-spacing: -0.02em;
+}
+
+/* Cảnh báo thời gian dưới 20s và dưới 10s */
+.timer-container.warning .timer-circle-progress {
+  stroke: var(--astryx-amber);
+}
+.timer-container.warning .timer-digits {
+  color: var(--astryx-amber);
+}
+
+.timer-container.danger {
+  border-color: var(--astryx-rose-border);
+  background: var(--astryx-rose-bg);
+  animation: pulse-danger 0.8s infinite alternate;
+}
+.timer-container.danger .timer-circle-progress {
+  stroke: var(--astryx-rose);
+}
+.timer-container.danger .timer-digits {
+  color: #fda4af;
+}
+
+/* Astryx ProgressBar */
+.progress-bar-wrapper {
+  background: var(--astryx-surface);
+  border: 1px solid var(--astryx-border);
+  border-radius: var(--astryx-radius-inner);
+  padding: 10px 16px;
+  margin-bottom: 18px;
+}
+
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--astryx-text-secondary);
+  margin-bottom: 8px;
+}
+
+.progress-track {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: var(--astryx-radius-pill);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 5%;
+  background: linear-gradient(90deg, #6366f1, #38bdf8);
+  border-radius: var(--astryx-radius-pill);
+  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* =========================================================================
+   THẺ CÂU HỎI (QUESTION BOX) & CHỐNG SAO CHÉP
+   ========================================================================= */
+.question-box {
+  background: var(--astryx-surface);
+  border: 1px solid var(--astryx-border);
+  border-radius: var(--astryx-radius-card);
+  box-shadow: var(--astryx-shadow-card);
+  padding: 28px;
+  margin-bottom: 20px;
+  position: relative;
+  transition: filter 0.3s;
+}
+
+.question-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+/* Astryx Semantic Badges */
 .level-badge {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
-  padding: 4px 12px;
-  border-radius: var(--radius-full);
+  padding: 3px 12px;
+  border-radius: var(--astryx-radius-pill);
   letter-spacing: 0.04em;
 }
 .level-badge.easy {
-  background: var(--emerald-bg);
+  background: var(--astryx-emerald-bg);
   color: #34d399;
-  border: 1px solid var(--emerald-border);
+  border: 1px solid var(--astryx-emerald-border);
 }
 .level-badge.medium {
-  background: var(--amber-bg);
+  background: var(--astryx-amber-bg);
   color: #fbbf24;
-  border: 1px solid var(--amber-border);
+  border: 1px solid var(--astryx-amber-border);
 }
 .level-badge.hard {
-  background: var(--rose-bg);
+  background: var(--astryx-rose-bg);
   color: #fb7185;
-  border: 1px solid var(--rose-border);
+  border: 1px solid var(--astryx-rose-border);
 }
 
 .topic-tag {
-  font-size: 0.8rem;
-  color: var(--text-muted);
+  font-size: 0.75rem;
+  color: var(--astryx-text-secondary);
   background: rgba(255, 255, 255, 0.04);
-  padding: 4px 12px;
-  border-radius: var(--radius-full);
-  border: 1px solid var(--border-color);
+  padding: 3px 12px;
+  border-radius: var(--astryx-radius-pill);
+  border: 1px solid var(--astryx-border);
+  font-weight: 500;
 }
 
 .anti-copy-pill {
-  font-size: 0.76rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  color: #f43f5e;
-  background: rgba(244, 63, 94, 0.1);
-  border: 1px solid rgba(244, 63, 94, 0.25);
+  color: #fb7185;
+  background: var(--astryx-rose-bg);
+  border: 1px solid var(--astryx-rose-border);
   padding: 3px 10px;
-  border-radius: var(--radius-full);
+  border-radius: var(--astryx-radius-pill);
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
 }
 
 .question-number-pill {
   margin-left: auto;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: #818cf8;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #a5b4fc;
 }
 
+/* Nội dung câu hỏi chống copy */
 .question-content {
-  font-size: 1.18rem;
+  font-size: 1.15rem;
   font-weight: 600;
-  color: var(--text-main);
+  color: var(--astryx-text-primary);
   line-height: 1.6;
-  margin-bottom: 28px;
+  margin-bottom: 24px;
   -webkit-user-select: none;
   -moz-user-select: none;
   -ms-user-select: none;
@@ -620,325 +669,330 @@ body::after {
   -webkit-touch-callout: none;
 }
 
-.code-block-snippet {
-  background: #090d16;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: var(--radius-md);
+/* Khối mã SQL (nếu có) */
+.code-snippet {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  background: #0f1117;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: var(--astryx-radius-inner);
   padding: 14px 18px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.88rem;
-  color: #a5f3fc;
-  overflow-x: auto;
-  margin: 14px 0 20px;
+  color: #38bdf8;
   white-space: pre-wrap;
+  margin-bottom: 22px;
   -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
   user-select: none;
 }
 
-/* Anti-copy warning toast notification */
-.anti-copy-toast {
-  position: fixed;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%) translateY(100px);
-  background: rgba(225, 29, 72, 0.95);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  color: #ffffff;
-  padding: 12px 22px;
-  border-radius: var(--radius-full);
-  font-size: 0.88rem;
-  font-weight: 600;
-  box-shadow: 0 12px 30px rgba(225, 29, 72, 0.45);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  z-index: 9999;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
-  opacity: 0;
-  pointer-events: none;
-}
-.anti-copy-toast.show {
-  transform: translateX(-50%) translateY(0);
-  opacity: 1;
-}
-
-/* Options Grid */
+/* =========================================================================
+   ASTRYX SELECTABLE CARD (4 ĐÁP ÁN A, B, C, D)
+   ========================================================================= */
 .options-grid {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1fr;
   gap: 12px;
 }
 
 .option-item {
   display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  padding: 16px 20px;
-  background: rgba(255, 255, 255, 0.025);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
+  align-items: center;
+  gap: 16px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--astryx-border);
+  border-radius: var(--astryx-radius-card);
+  padding: 14px 18px;
   cursor: pointer;
   transition: all var(--transition-fast);
+  -webkit-user-select: none;
   user-select: none;
+  outline: none;
 }
+
+/* Hover state: nâng sáng tinh tế */
 .option-item:hover {
-  background: rgba(255, 255, 255, 0.05);
-  border-color: rgba(99, 102, 241, 0.4);
-  transform: translateX(4px);
+  background: var(--astryx-surface-hover);
+  border-color: var(--astryx-border-hover);
+  transform: translateY(-1px);
 }
 
+/* Selected state: viền điểm nhấn Astryx Brand rõ nét */
 .option-item.selected {
-  background: rgba(99, 102, 241, 0.15);
-  border-color: var(--primary);
+  background: var(--astryx-brand-subtle);
+  border: 2px solid var(--astryx-brand);
   box-shadow: 0 0 20px rgba(99, 102, 241, 0.2);
+  transform: translateY(-1px);
 }
 
+/* Nhãn phím tròn A, B, C, D */
 .option-key {
-  width: 32px;
-  height: 32px;
-  border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid var(--border-color);
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  border-radius: var(--astryx-radius-pill);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--astryx-border);
+  color: var(--astryx-text-secondary);
+  font-weight: 700;
+  font-size: 0.9rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 700;
-  font-size: 0.88rem;
-  color: var(--text-muted);
-  flex-shrink: 0;
   transition: all var(--transition-fast);
 }
+
+.option-item:hover .option-key {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--astryx-text-primary);
+  border-color: var(--astryx-border-hover);
+}
+
 .option-item.selected .option-key {
-  background: var(--primary);
-  border-color: var(--primary);
+  background: var(--astryx-brand);
+  border-color: var(--astryx-brand);
   color: #ffffff;
+  box-shadow: 0 2px 10px rgba(99, 102, 241, 0.4);
 }
 
 .option-text {
-  font-size: 0.96rem;
-  color: var(--text-main);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--astryx-text-primary);
   line-height: 1.5;
-  padding-top: 3px;
-  flex-grow: 1;
+  flex: 1;
 }
 
-/* Action Controls Bar */
+.option-item.selected .option-text {
+  font-weight: 600;
+}
+
+/* =========================================================================
+   QUIZ FOOTER & ACTIONS
+   ========================================================================= */
 .quiz-actions {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 10px;
+  margin-top: 14px;
 }
 
 .auto-skip-notice {
-  font-size: 0.82rem;
-  color: var(--text-subtle);
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--astryx-text-muted);
 }
 
-/* ===================================================
-   SCREEN 3: RESULT & PERFORMANCE REPORT
-   =================================================== */
+/* =========================================================================
+   MÀN HÌNH 3: BÁO CÁO KẾT QUẢ & REVIEW (RESULT SCREEN)
+   ========================================================================= */
 .result-screen {
   display: none;
+  animation: fadeIn 0.3s ease-out;
 }
 
 .result-card-main {
-  padding: 40px;
   text-align: center;
-  margin-bottom: 28px;
-  position: relative;
+  margin-bottom: 24px;
 }
 
 .result-title {
   font-size: 1.8rem;
   font-weight: 800;
-  margin-bottom: 8px;
+  color: #ffffff;
+  letter-spacing: -0.03em;
+  margin-bottom: 6px;
 }
 
 .result-subtitle {
-  color: var(--text-muted);
-  font-size: 0.95rem;
-  margin-bottom: 30px;
+  font-size: 0.92rem;
+  color: var(--astryx-text-secondary);
+  margin-bottom: 24px;
+}
+.result-subtitle strong {
+  color: var(--astryx-text-primary);
 }
 
-/* Radial / Circle Score Gauge */
+/* Vòng tròn điểm số */
 .score-circle-wrapper {
   position: relative;
-  width: 160px;
-  height: 160px;
-  margin: 0 auto 28px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  width: 170px;
+  height: 170px;
+  margin: 0 auto 20px;
 }
 
 .score-circle-svg {
-  width: 100%;
-  height: 100%;
+  width: 170px;
+  height: 170px;
   transform: rotate(-90deg);
 }
 
 .score-circle-bg {
-  fill: none;
   stroke: rgba(255, 255, 255, 0.06);
   stroke-width: 8;
+  fill: none;
 }
 
 .score-circle-bar {
-  fill: none;
   stroke: url(#scoreGradient);
   stroke-width: 8;
   stroke-linecap: round;
+  fill: none;
   stroke-dasharray: 283;
-  stroke-dashoffset: 70;
-  transition: stroke-dashoffset 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+  stroke-dashoffset: 283;
+  transition: stroke-dashoffset 1.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .score-circle-content {
   position: absolute;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
 }
 
 .score-number {
   font-size: 2.8rem;
   font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.04em;
   line-height: 1;
-  color: var(--text-main);
 }
 
 .score-max {
-  font-size: 0.85rem;
-  color: var(--text-subtle);
+  font-size: 0.78rem;
+  color: var(--astryx-text-secondary);
   font-weight: 600;
   margin-top: 4px;
 }
 
+/* Huy hiệu xếp loại */
 .score-badge-rank {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 20px;
-  border-radius: var(--radius-full);
+  padding: 6px 18px;
+  border-radius: var(--astryx-radius-pill);
+  font-size: 0.88rem;
   font-weight: 700;
-  font-size: 0.95rem;
-  margin-bottom: 32px;
+  margin-bottom: 24px;
+  letter-spacing: 0.02em;
 }
 .rank-excellent {
-  background: var(--emerald-bg);
+  background: var(--astryx-emerald-bg);
   color: #34d399;
-  border: 1px solid var(--emerald-border);
+  border: 1px solid var(--astryx-emerald-border);
 }
 .rank-pass {
-  background: rgba(99, 102, 241, 0.15);
-  color: #818cf8;
+  background: var(--astryx-brand-subtle);
+  color: #a5b4fc;
   border: 1px solid rgba(99, 102, 241, 0.3);
 }
 .rank-retry {
-  background: var(--rose-bg);
-  color: #fb7185;
-  border: 1px solid var(--rose-border);
+  background: var(--astryx-amber-bg);
+  color: #fbbf24;
+  border: 1px solid var(--astryx-amber-border);
 }
 
-/* Statistics Grid */
+/* Lưới thống kê 3 độ khó */
 .stat-summary-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 16px;
-  margin-bottom: 32px;
-  text-align: left;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
 }
 
 .stat-item {
   background: rgba(255, 255, 255, 0.02);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  padding: 16px;
+  border: 1px solid var(--astryx-border);
+  border-radius: var(--astryx-radius-inner);
+  padding: 14px 10px;
 }
 
 .stat-item-label {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  margin-bottom: 6px;
+  font-size: 0.75rem;
+  color: var(--astryx-text-secondary);
+  margin-bottom: 4px;
 }
 
 .stat-item-value {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--text-main);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--astryx-text-primary);
 }
 
-/* Sync Status Box */
+/* Thanh trạng thái Google Sheets */
 .sync-status-box {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 14px 20px;
-  border-radius: var(--radius-md);
-  margin-bottom: 32px;
-  font-size: 0.88rem;
-  font-weight: 500;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: var(--astryx-radius-pill);
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin-bottom: 20px;
 }
 .sync-status-box.success {
-  background: var(--emerald-bg);
+  background: var(--astryx-emerald-bg);
   color: #34d399;
-  border: 1px solid var(--emerald-border);
-}
-.sync-status-box.pending {
-  background: var(--amber-bg);
-  color: #fbbf24;
-  border: 1px solid var(--amber-border);
+  border: 1px solid var(--astryx-emerald-border);
 }
 .sync-status-box.error {
-  background: var(--rose-bg);
+  background: var(--astryx-rose-bg);
   color: #fb7185;
-  border: 1px solid var(--rose-border);
+  border: 1px solid var(--astryx-rose-border);
+}
+.sync-status-box.pending {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--astryx-text-secondary);
+  border: 1px solid var(--astryx-border);
 }
 
-/* Review Accordion Section */
+/* =========================================================================
+   DANH SÁCH REVIEW CHI TIẾT 20 CÂU (ASTRYX CARDS)
+   ========================================================================= */
 .review-section {
-  margin-top: 40px;
-  text-align: left;
+  margin-top: 10px;
 }
 
 .review-section-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 
 .review-section-title {
-  font-size: 1.3rem;
-  font-weight: 700;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.02em;
 }
 
 .review-list {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
 .review-card {
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  padding: 22px;
-  transition: border-color var(--transition-fast);
+  background: var(--astryx-surface);
+  border: 1px solid var(--astryx-border);
+  border-radius: var(--astryx-radius-card);
+  padding: 20px 22px;
+  box-shadow: var(--astryx-shadow-card);
+  transition: all var(--transition-fast);
 }
+.review-card:hover {
+  border-color: var(--astryx-border-hover);
+}
+
 .review-card.correct-card {
-  border-left: 4px solid var(--emerald);
+  border-left: 4px solid var(--astryx-emerald);
 }
 .review-card.wrong-card {
-  border-left: 4px solid var(--rose);
+  border-left: 4px solid var(--astryx-rose);
 }
 
 .review-card-top {
@@ -946,35 +1000,43 @@ body::after {
   align-items: center;
   justify-content: space-between;
   margin-bottom: 12px;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .review-q-title {
-  font-size: 1rem;
+  font-size: 0.98rem;
   font-weight: 600;
+  color: var(--astryx-text-primary);
   margin-bottom: 14px;
+  line-height: 1.5;
 }
 
 .review-answers-box {
-  background: rgba(15, 23, 42, 0.5);
-  border-radius: var(--radius-sm);
-  padding: 12px 16px;
-  font-size: 0.88rem;
-  margin-bottom: 12px;
   display: flex;
   flex-direction: column;
   gap: 6px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--astryx-border);
+  border-radius: var(--astryx-radius-inner);
+  padding: 12px 16px;
+  margin-bottom: 12px;
 }
 
 .review-ans-row {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: 8px;
+  font-size: 0.85rem;
+  flex-wrap: wrap;
 }
+
 .review-ans-label {
-  color: var(--text-muted);
-  width: 140px;
+  color: var(--astryx-text-secondary);
+  font-weight: 500;
+  min-width: 130px;
 }
+
 .review-ans-val {
   font-weight: 600;
 }
@@ -986,174 +1048,55 @@ body::after {
 }
 
 .review-explanation {
-  background: rgba(99, 102, 241, 0.08);
-  border-left: 2px solid var(--primary);
-  padding: 10px 14px;
-  font-size: 0.85rem;
+  background: rgba(99, 102, 241, 0.06);
+  border: 1px solid rgba(99, 102, 241, 0.18);
+  border-radius: var(--astryx-radius-inner);
+  padding: 12px 16px;
+  font-size: 0.84rem;
   color: #cbd5e1;
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  line-height: 1.5;
+}
+.review-explanation strong {
+  color: #a5b4fc;
 }
 
-/* ===================================================
-   MODAL: GOOGLE SHEET CONFIGURATION
-   =================================================== */
-.modal-backdrop {
+/* =========================================================================
+   SECURITY: TOASTS & PRIVACY SHIELD
+   ========================================================================= */
+.anti-copy-toast {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.75);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  z-index: 100;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-.modal-backdrop.open {
-  display: flex;
-}
-
-.modal-dialog {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
-  max-width: 640px;
-  width: 100%;
-  max-height: 90vh;
-  overflow-y: auto;
-  box-shadow: var(--shadow-md);
-  padding: 28px;
-  position: relative;
-}
-
-.modal-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 20px;
-}
-.modal-title {
-  font-size: 1.25rem;
-  font-weight: 700;
-}
-.modal-close {
-  background: none;
-  border: none;
-  color: var(--text-muted);
-  font-size: 1.4rem;
-  cursor: pointer;
-}
-.modal-close:hover {
-  color: var(--text-main);
-}
-
-.step-box {
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  padding: 16px;
-  margin-bottom: 18px;
-}
-.step-title {
-  font-size: 0.92rem;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: rgba(244, 63, 94, 0.95);
+  backdrop-filter: blur(12px);
+  color: #ffffff;
+  padding: 10px 22px;
+  border-radius: var(--astryx-radius-pill);
+  font-size: 0.86rem;
   font-weight: 600;
-  margin-bottom: 8px;
-  color: var(--primary-light);
+  box-shadow: 0 10px 30px rgba(244, 63, 94, 0.4);
+  z-index: 999999;
+  opacity: 0;
+  pointer-events: none;
+  transition: all var(--transition-smooth);
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
-.step-list {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  padding-left: 20px;
-  line-height: 1.7;
-}
-
-.code-copy-card {
-  position: relative;
-  background: #090d16;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: var(--radius-sm);
-  padding: 12px;
-  margin: 10px 0;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.8rem;
-  color: #38bdf8;
-  max-height: 120px;
-  overflow-y: auto;
+.anti-copy-toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
 }
 
-.btn-copy-code {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  background: rgba(255, 255, 255, 0.1);
-  border: none;
-  color: #fff;
-  border-radius: 4px;
-  padding: 4px 8px;
-  font-size: 0.75rem;
-  cursor: pointer;
-}
-.btn-copy-code:hover {
-  background: var(--primary);
-}
-
-/* Responsive Rules */
-@media (max-width: 768px) {
-  .hero-title {
-    font-size: 1.65rem;
-  }
-  .question-box {
-    padding: 20px;
-  }
-  .question-content {
-    font-size: 1.05rem;
-  }
-  .login-form-wrapper {
-    padding: 20px 10px;
-  }
-  .quiz-header {
-    flex-direction: column-reverse;
-    align-items: stretch;
-  }
-  .timer-container {
-    justify-content: center;
-  }
-}
-
-/* ===================================================
-   ANTI-SCREENSHOT & ANTI-PRINT SECURITY SYSTEM
-   =================================================== */
-
-/* 1. Chống in ấn / Lưu PDF */
-@media print {
-  body * {
-    visibility: hidden !important;
-  }
-  body::before {
-    content: "TÀI LIỆU BẢO MẬT: BÀI THI ITBA JUNIOR - NGHIÊM CẤM IN ẤN HOẶC XUẤT FILE PDF DƯỚI MỌI HÌNH THỨC!" !important;
-    visibility: visible !important;
-    position: fixed;
-    top: 40%;
-    left: 10%;
-    right: 10%;
-    text-align: center;
-    font-size: 24pt;
-    font-weight: bold;
-    color: #000;
-  }
-}
-
-/* 2. Màn che bảo mật khi mất tiêu điểm (Snipping Tool, Win+Shift+S, chuyển tab) */
+/* Màn che bảo mật khi nghi vấn rời tab / Snipping Tool */
 .screen-privacy-shield {
   position: fixed;
   top: 0;
   left: 0;
   width: 100vw;
   height: 100vh;
-  background: rgba(11, 15, 25, 0.96);
+  background: rgba(13, 15, 18, 0.96);
   backdrop-filter: blur(35px);
   -webkit-backdrop-filter: blur(35px);
   z-index: 99999;
@@ -1170,91 +1113,106 @@ body::after {
 }
 
 .shield-icon-box {
-  width: 90px;
-  height: 90px;
-  border-radius: 50%;
-  background: rgba(244, 63, 94, 0.15);
-  border: 2px solid rgba(244, 63, 94, 0.4);
+  width: 80px;
+  height: 80px;
+  border-radius: var(--astryx-radius-pill);
+  background: var(--astryx-rose-bg);
+  border: 2px solid var(--astryx-rose-border);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 2.8rem;
-  margin-bottom: 24px;
+  font-size: 2.4rem;
+  margin-bottom: 20px;
   animation: pulse-danger 1s infinite alternate;
 }
 
 .shield-title {
-  font-size: 1.8rem;
+  font-size: 1.6rem;
   font-weight: 800;
   color: #fb7185;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .shield-desc {
-  max-width: 580px;
-  font-size: 1rem;
+  max-width: 540px;
+  font-size: 0.95rem;
   color: #cbd5e1;
   line-height: 1.6;
-  margin-bottom: 28px;
+  margin-bottom: 24px;
 }
 
 .shield-violation-count {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--border-color);
-  padding: 8px 18px;
-  border-radius: var(--radius-full);
-  font-size: 0.88rem;
-  color: #facc15;
+  border: 1px solid var(--astryx-border);
+  padding: 6px 16px;
+  border-radius: var(--astryx-radius-pill);
+  font-size: 0.85rem;
+  color: var(--astryx-amber);
   font-weight: 600;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
 }
 
 .shield-btn {
-  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  background: var(--astryx-brand);
   color: #fff;
   border: none;
-  padding: 12px 32px;
-  border-radius: var(--radius-md);
-  font-size: 1rem;
+  padding: 12px 30px;
+  border-radius: var(--astryx-radius-pill);
+  font-size: 0.95rem;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.4);
+  box-shadow: var(--astryx-shadow-brand);
+  transition: all var(--transition-fast);
 }
 .shield-btn:hover {
-  transform: translateY(-2px);
+  background: var(--astryx-brand-hover);
+  transform: translateY(-1px);
 }
 
-/* Hiệu ứng làm mờ thẻ câu hỏi khi nghi vấn chụp màn hình */
 .question-box.blurred-screen {
   filter: blur(20px);
   pointer-events: none;
 }
 
-/* Huy hiệu cảnh báo vi phạm trực tiếp trên thanh làm bài thi */
-.violation-live-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(244, 63, 94, 0.15);
-  border: 1px solid rgba(244, 63, 94, 0.4);
-  color: #fb7185;
-  font-size: 0.82rem;
-  font-weight: 700;
-  padding: 6px 14px;
-  border-radius: var(--radius-full);
-  box-shadow: 0 0 15px rgba(244, 63, 94, 0.25);
-  animation: pulse-danger 1s infinite alternate;
+/* Chống chụp màn hình qua lệnh Print */
+@media print {
+  body {
+    display: none !important;
+  }
 }
 
-.pulse-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #fb7185;
-  box-shadow: 0 0 6px #fb7185;
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes pulse-danger {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.05); }
+}
 
+/* Responsive Breakpoints */
+@media (max-width: 640px) {
+  .hero-title {
+    font-size: 1.6rem;
+  }
+  .container {
+    padding: 14px 12px 40px;
+  }
+  .glass-card, .question-box {
+    padding: 20px 16px;
+  }
+  .info-rules-grid, .rules-grid {
+    grid-template-columns: 1fr;
+  }
+  .stat-summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .navbar {
+    border-radius: 16px;
+  }
+}
