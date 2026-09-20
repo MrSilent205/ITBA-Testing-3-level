@@ -142,66 +142,66 @@
     }
   }
 
+  // Hàm ghi nhận vi phạm bảo mật tập trung
+  function recordViolation(reason) {
+    if (!state.isQuizActive) return;
+    if (state.isCurrentlyBlurred) return; // Đã đang ở trạng thái che mờ, không đếm trùng
+
+    state.isCurrentlyBlurred = true;
+    state.violationCount++;
+
+    console.warn(`[ITBA Security] Vi phạm phát hiện (#${state.violationCount}): ${reason}`);
+
+    // Cập nhật huy hiệu cảnh báo trực tiếp ngay trên thanh bài thi
+    if (elements.quizViolationBadge) {
+      elements.quizViolationBadge.style.display = "inline-flex";
+      if (elements.quizViolationBadgeText) {
+        elements.quizViolationBadgeText.textContent = `Cảnh báo rời tab: ${state.violationCount} lần`;
+      }
+    }
+
+    // Cập nhật số lần trên màn che bảo mật
+    if (elements.shieldViolationCount) {
+      elements.shieldViolationCount.textContent = `⚠️ Số lần ghi nhận rời màn hình: ${state.violationCount} lần`;
+    }
+
+    // Kích hoạt màn che bảo mật
+    if (elements.screenPrivacyShield) {
+      elements.screenPrivacyShield.classList.add("active");
+    }
+
+    // Làm mờ nội dung câu hỏi
+    if (elements.questionCard) {
+      elements.questionCard.classList.add("blurred-screen");
+    }
+
+    // Xóa clipboard nếu có hành vi chụp màn hình
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        navigator.clipboard.writeText("TÀI LIỆU BẢO MẬT: Nghiêm cấm sao chép hoặc chụp ảnh đề thi!").catch(() => {});
+      } catch (e) {}
+    }
+
+    // Thông báo Toast cảnh báo
+    showAntiCopyToast(reason || "Phát hiện rời khỏi màn hình bài thi!");
+  }
+
+  // Hàm quay lại bài thi
+  function resumeFromBlur() {
+    if (elements.screenPrivacyShield) {
+      elements.screenPrivacyShield.classList.remove("active");
+    }
+    if (elements.questionCard) {
+      elements.questionCard.classList.remove("blurred-screen");
+    }
+    setTimeout(() => {
+      state.isCurrentlyBlurred = false;
+    }, 400);
+    showAntiCopyToast("Đã quay lại bài thi. Mọi hành vi rời màn hình đều được lưu vào kết quả!");
+  }
+
   // Cấu hình tính năng chống sao chép và chống chụp màn hình
   function setupAntiCopyProtection() {
-    // Hàm ghi nhận vi phạm bảo mật tập trung
-    function recordViolation(reason) {
-      if (!state.isQuizActive) return;
-      if (state.isCurrentlyBlurred) return; // Đã đang ở trạng thái che mờ, không đếm trùng
-
-      state.isCurrentlyBlurred = true;
-      state.violationCount++;
-
-      console.warn(`[ITBA Security] Vi phạm phát hiện (#${state.violationCount}): ${reason}`);
-
-      // Cập nhật huy hiệu cảnh báo trực tiếp ngay trên thanh bài thi
-      if (elements.quizViolationBadge) {
-        elements.quizViolationBadge.style.display = "inline-flex";
-        if (elements.quizViolationBadgeText) {
-          elements.quizViolationBadgeText.textContent = `Cảnh báo rời tab: ${state.violationCount} lần`;
-        }
-      }
-
-      // Cập nhật số lần trên màn che bảo mật
-      if (elements.shieldViolationCount) {
-        elements.shieldViolationCount.textContent = `⚠️ Số lần ghi nhận rời màn hình: ${state.violationCount} lần`;
-      }
-
-      // Kích hoạt màn che bảo mật
-      if (elements.screenPrivacyShield) {
-        elements.screenPrivacyShield.classList.add("active");
-      }
-
-      // Làm mờ nội dung câu hỏi
-      if (elements.questionCard) {
-        elements.questionCard.classList.add("blurred-screen");
-      }
-
-      // Xóa clipboard nếu có hành vi chụp màn hình
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        try {
-          navigator.clipboard.writeText("TÀI LIỆU BẢO MẬT: Nghiêm cấm sao chép hoặc chụp ảnh đề thi!").catch(() => {});
-        } catch (e) {}
-      }
-
-      // Thông báo Toast cảnh báo
-      showAntiCopyToast(reason || "Phát hiện rời khỏi màn hình bài thi!");
-    }
-
-    // Hàm quay lại bài thi
-    function resumeFromBlur() {
-      if (elements.screenPrivacyShield) {
-        elements.screenPrivacyShield.classList.remove("active");
-      }
-      if (elements.questionCard) {
-        elements.questionCard.classList.remove("blurred-screen");
-      }
-      setTimeout(() => {
-        state.isCurrentlyBlurred = false;
-      }, 400);
-      showAntiCopyToast("Đã quay lại bài thi. Mọi hành vi rời màn hình đều được lưu vào kết quả!");
-    }
-
     // 1. Chặn chuột phải (contextmenu)
     document.addEventListener("contextmenu", (e) => {
       if (state.isQuizActive) {
@@ -241,35 +241,42 @@
 
     // 4. Bắt các tổ hợp phím tắt chụp màn hình và phím cấm
     window.addEventListener("keydown", (e) => {
-      if (!state.isQuizActive) return;
-
       const isCtrlOrMeta = e.ctrlKey || e.metaKey;
       const key = e.key ? e.key.toLowerCase() : "";
       const code = e.code || "";
 
-      // Chặn PrintScreen trên keydown
+      // Nếu đang ở màn đăng nhập và người dùng test phím chụp
+      if (!state.isQuizActive) {
+        if (e.key === "PrintScreen" || code === "PrintScreen" || e.keyCode === 44 || (isCtrlOrMeta && e.shiftKey && (key === "s" || code === "KeyS"))) {
+          showAntiCopyToast("ℹ️ Hệ thống bảo mật & chống rời tab sẽ tự động kích hoạt giám sát khi bạn nhấn Bắt đầu làm bài!");
+        }
+        return;
+      }
+
+      // 4.1. Chặn PrintScreen trên keydown
       if (e.key === "PrintScreen" || code === "PrintScreen" || e.keyCode === 44 || e.key === "Snapshot") {
         e.preventDefault();
         recordViolation("Phát hiện bấm phím chụp màn hình (PrintScreen)!");
         return false;
       }
 
-      // Chặn Snipping Tool: Win + Shift + S hoặc Ctrl + Shift + S
+      // 4.2. Chặn Snipping Tool: Win + Shift + S hoặc Ctrl + Shift + S hoặc Zalo (Ctrl + Alt + S)
       if ((isCtrlOrMeta && e.shiftKey && (key === "s" || code === "KeyS")) ||
+          (isCtrlOrMeta && e.altKey && (key === "s" || code === "KeyS")) ||
           (e.metaKey && e.shiftKey && ["3", "4", "5"].includes(key))) {
         e.preventDefault();
-        recordViolation("Phát hiện phím tắt chụp ảnh màn hình (Snipping Tool)!");
+        recordViolation("Phát hiện phím tắt chụp ảnh màn hình (Snipping Tool / Screenshot)!");
         return false;
       }
 
-      // Chặn Ctrl+C (Copy), Ctrl+A (Select All), Ctrl+X (Cut), Ctrl+U (View Source), Ctrl+S (Save), Ctrl+P (Print)
+      // 4.3. Chặn Ctrl+C (Copy), Ctrl+A (Select All), Ctrl+X (Cut), Ctrl+U (View Source), Ctrl+S (Save), Ctrl+P (Print)
       if (isCtrlOrMeta && ["c", "a", "x", "u", "s", "p"].includes(key)) {
         e.preventDefault();
         showAntiCopyToast("Phím tắt sao chép bị vô hiệu hóa trong lúc thi!");
         return false;
       }
 
-      // Chặn F12 và Ctrl+Shift+I / J / C (Inspect Element)
+      // 4.4. Chặn F12 và Ctrl+Shift+I / J / C (Inspect Element)
       if (e.key === "F12" || (isCtrlOrMeta && e.shiftKey && ["i", "j", "c"].includes(key))) {
         e.preventDefault();
         showAntiCopyToast("Công cụ kiểm tra (Inspect) đã bị khóa!");
@@ -287,8 +294,15 @@
 
     // 5. Bắt sự kiện chuyển tab (visibilitychange)
     document.addEventListener("visibilitychange", () => {
-      if (state.isQuizActive && (document.hidden || document.visibilityState === "hidden")) {
-        recordViolation("Phát hiện chuyển sang tab hoặc ứng dụng khác!");
+      if (state.isQuizActive) {
+        if (document.hidden || document.visibilityState === "hidden") {
+          recordViolation("Phát hiện chuyển sang tab hoặc ứng dụng khác!");
+        } else {
+          // Khi quay lại tab bài thi: nếu đang bị ghi nhận vi phạm, đảm bảo màn che luôn hiển thị
+          if (state.isCurrentlyBlurred && elements.screenPrivacyShield) {
+            elements.screenPrivacyShield.classList.add("active");
+          }
+        }
       }
     });
 
@@ -296,6 +310,12 @@
     window.addEventListener("blur", () => {
       if (state.isQuizActive) {
         recordViolation("Phát hiện cửa sổ bài thi bị mất tiêu điểm (chuyển cửa sổ / mở phần mềm khác)!");
+      }
+    });
+
+    window.addEventListener("focus", () => {
+      if (state.isQuizActive && state.isCurrentlyBlurred && elements.screenPrivacyShield) {
+        elements.screenPrivacyShield.classList.add("active");
       }
     });
 
@@ -320,35 +340,17 @@
     }
   }
 
-  // Khởi động vòng kiểm tra mất tiêu điểm định kỳ (Heartbeat 250ms)
+  // Khởi động vòng kiểm tra mất tiêu điểm định kỳ (Heartbeat 200ms)
   function startHeartbeat() {
     clearInterval(state.heartbeatInterval);
     state.heartbeatInterval = setInterval(() => {
       if (state.isQuizActive) {
         // Nếu trình duyệt báo không có tiêu điểm hoặc tab bị ẩn
         if (!document.hasFocus() || document.hidden || document.visibilityState === "hidden") {
-          if (!state.isCurrentlyBlurred) {
-            state.isCurrentlyBlurred = true;
-            state.violationCount++;
-            if (elements.quizViolationBadge) {
-              elements.quizViolationBadge.style.display = "inline-flex";
-              if (elements.quizViolationBadgeText) {
-                elements.quizViolationBadgeText.textContent = `Cảnh báo rời tab: ${state.violationCount} lần`;
-              }
-            }
-            if (elements.shieldViolationCount) {
-              elements.shieldViolationCount.textContent = `⚠️ Số lần ghi nhận rời màn hình: ${state.violationCount} lần`;
-            }
-            if (elements.screenPrivacyShield) {
-              elements.screenPrivacyShield.classList.add("active");
-            }
-            if (elements.questionCard) {
-              elements.questionCard.classList.add("blurred-screen");
-            }
-          }
+          recordViolation("Phát hiện mất tiêu điểm màn hình thi (chuyển tab hoặc mở ứng dụng khác)!");
         }
       }
-    }, 250);
+    }, 200);
   }
 
   function stopHeartbeat() {
