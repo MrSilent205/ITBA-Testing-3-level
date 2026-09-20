@@ -19,7 +19,8 @@
     violationCount: 0, // Ghi nhận số lần rời tab / nghi vấn chụp ảnh
     isQuizActive: false, // Cờ trạng thái đang làm bài thi
     isCurrentlyBlurred: false, // Tránh đếm lặp cho cùng 1 lần rời màn hình
-    heartbeatInterval: null
+    heartbeatInterval: null,
+    questionTimes: new Array(20).fill(0) // Lưu thời gian xử lý từng câu (giây) cho Sparkline
   };
 
   // DOM Elements
@@ -28,6 +29,9 @@
     screenLogin: document.getElementById("screenLogin"),
     screenQuiz: document.getElementById("screenQuiz"),
     screenResult: document.getElementById("screenResult"),
+
+    // Nút chuyển theme Sáng / Tối
+    btnThemeToggle: document.getElementById("btnThemeToggle"),
 
     // Form đăng nhập
     formLogin: document.getElementById("formLogin"),
@@ -75,6 +79,8 @@
     resDuration: document.getElementById("resDuration"),
     resViolationCount: document.getElementById("resViolationCount"),
     syncStatusBox: document.getElementById("syncStatusBox"),
+    sparklineBars: document.getElementById("sparklineBars"),
+    sparklineAvgText: document.getElementById("sparklineAvgText"),
     reviewList: document.getElementById("reviewList"),
     btnExportCsv: document.getElementById("btnExportCsv"),
     btnRestartTest: document.getElementById("btnRestartTest"),
@@ -84,7 +90,7 @@
     shieldViolationCount: document.getElementById("shieldViolationCount"),
     btnResumeQuiz: document.getElementById("btnResumeQuiz"),
 
-    // Modal Cài đặt Google Sheet
+    // Modal Cài đặt Google Sheet (nếu có)
     btnOpenConfig: document.getElementById("btnOpenConfig"),
     btnCloseConfig: document.getElementById("btnCloseConfig"),
     modalConfig: document.getElementById("modalConfig"),
@@ -110,9 +116,30 @@
 
   // Khởi tạo ứng dụng
   function init() {
+    initTheme();
     bindEvents();
     setupAntiCopyProtection();
     loadStoredSettings();
+  }
+
+  // Khởi tạo Theme Sáng / Tối
+  function initTheme() {
+    const saved = localStorage.getItem("itba_theme");
+    if (saved === "dark" || (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+      document.body.classList.add("dark-theme");
+      document.documentElement.classList.add("dark-theme");
+    } else {
+      document.body.classList.remove("dark-theme");
+      document.documentElement.classList.remove("dark-theme");
+    }
+
+    if (elements.btnThemeToggle) {
+      elements.btnThemeToggle.addEventListener("click", () => {
+        const isDark = document.body.classList.toggle("dark-theme");
+        document.documentElement.classList.toggle("dark-theme", isDark);
+        localStorage.setItem("itba_theme", isDark ? "dark" : "light");
+      });
+    }
   }
 
   // Cấu hình tính năng chống sao chép và chống chụp màn hình
@@ -432,6 +459,7 @@
     state.questions = window.generateTestSet();
     state.currentIndex = 0;
     state.userAnswers = new Array(20).fill(null);
+    state.questionTimes = new Array(20).fill(0);
     state.totalSecondsElapsed = 0;
     state.violationCount = 0; // Đặt lại số lần vi phạm cho bài thi mới
     state.isQuizActive = true; // KÍCH HOẠT CHẾ ĐỘ THI
@@ -557,17 +585,70 @@
     startQuestionTimer();
   }
 
-  // Render câu hỏi (nếu có khối lệnh)
+  let typewriterTimer = null;
+
+  // Render câu hỏi với hiệu ứng gõ phím Monospace phong cách Terminal HUD
   function renderQuestionText(rawText) {
+    if (typewriterTimer) {
+      clearInterval(typewriterTimer);
+      typewriterTimer = null;
+    }
+
+    let mainText = rawText;
+    let codeText = null;
+
     if (rawText.includes("```")) {
       const parts = rawText.split("```");
-      elements.questionContent.textContent = parts[0].trim();
-      elements.questionCodeSnippet.style.display = "block";
-      elements.questionCodeSnippet.textContent = parts[1].replace(/^(sql|javascript|json)/i, "").trim();
+      mainText = parts[0].trim();
+      codeText = parts[1].replace(/^(sql|javascript|json)/i, "").trim();
+      elements.questionCodeSnippet.style.display = "none";
+      elements.questionCodeSnippet.textContent = codeText;
     } else {
-      elements.questionContent.textContent = rawText;
       elements.questionCodeSnippet.style.display = "none";
     }
+
+    elements.questionContent.classList.add("is-typing");
+    elements.questionContent.textContent = "";
+
+    const cursor = document.createElement("span");
+    cursor.className = "terminal-cursor-inline";
+    cursor.textContent = "▋";
+    elements.questionContent.appendChild(cursor);
+
+    let charIndex = 0;
+    const totalChars = mainText.length;
+    // Tốc độ gõ nhịp nhàng, êm mắt (~900ms - 1.1s để mắt dễ dàng quan sát hiệu ứng)
+    const chunkSize = Math.max(1, Math.ceil(totalChars / 55));
+    const stepInterval = 18; // ms
+
+    // Cho phép click vào câu hỏi để hiện ngay lập tức nếu không muốn đợi
+    elements.questionContent.onclick = () => {
+      if (typewriterTimer) {
+        clearInterval(typewriterTimer);
+        typewriterTimer = null;
+        elements.questionContent.textContent = mainText;
+        elements.questionContent.classList.remove("is-typing");
+        if (codeText) {
+          elements.questionCodeSnippet.style.display = "block";
+        }
+      }
+    };
+
+    typewriterTimer = setInterval(() => {
+      charIndex += chunkSize;
+      if (charIndex >= totalChars) {
+        clearInterval(typewriterTimer);
+        typewriterTimer = null;
+        elements.questionContent.textContent = mainText;
+        elements.questionContent.classList.remove("is-typing");
+        if (codeText) {
+          elements.questionCodeSnippet.style.display = "block";
+        }
+      } else {
+        elements.questionContent.textContent = mainText.slice(0, charIndex);
+        elements.questionContent.appendChild(cursor);
+      }
+    }, stepInterval);
   }
 
   // Render danh sách lựa chọn A, B, C, D
@@ -618,6 +699,10 @@
   function advanceQuestion(isManual) {
     // Dừng timer của câu hiện tại
     clearInterval(state.timerId);
+
+    // Ghi nhận thời gian làm câu hỏi hiện tại (1 đến 60 giây) cho biểu đồ Sparkline
+    const timeSpent = Math.max(1, Math.min(60, 60 - state.questionTimer));
+    state.questionTimes[state.currentIndex] = timeSpent;
 
     // Nếu chưa hoàn thành 20 câu
     if (state.currentIndex < 19) {
@@ -694,6 +779,7 @@
       duration: durationFormatted,
       violationCount: state.violationCount,
       violations: state.violationCount + " lần",
+      questionTimes: [...state.questionTimes],
       questionResults: questionResults,
       details: questionResults.map((r, i) => `C${i + 1}:${r.userAnswer || 'X'}(${r.isCorrect ? '✓' : '✗'})`).join(" | ")
     };
@@ -766,8 +852,64 @@
       elements.resViolationCount.style.color = payload.violationCount === 0 ? "#34d399" : "#fb7185";
     }
 
+    // Render biểu đồ mini Sparkline thời gian làm bài từng câu
+    renderSparkline(payload.questionTimes || state.questionTimes, payload.questionResults);
+
     // Render danh sách xem lại 20 câu hỏi có đáp án và giải thích
     renderReviewQuestions(payload.questionResults);
+  }
+
+  // Render biểu đồ mini (Sparkline) thời gian hoàn thành từng câu
+  function renderSparkline(times, results) {
+    if (!elements.sparklineBars) return;
+    elements.sparklineBars.innerHTML = "";
+
+    const validTimes = Array.isArray(times) && times.length === 20 ? times : new Array(20).fill(15);
+    const sum = validTimes.reduce((acc, t) => acc + (t || 0), 0);
+    const avg = (sum / 20).toFixed(1);
+
+    if (elements.sparklineAvgText) {
+      elements.sparklineAvgText.textContent = `Trung bình: ${avg}s / câu`;
+    }
+
+    validTimes.forEach((timeSec, idx) => {
+      const qNum = idx + 1;
+      const res = results && results[idx];
+      const isCorrect = res ? res.isCorrect : null;
+      const sec = Math.max(1, Math.min(60, timeSec || 1));
+
+      // Chiều cao tương đối theo thang 60s (tối thiểu 10% để luôn nhìn thấy cột)
+      const heightPercent = Math.max(10, Math.round((sec / 60) * 100));
+
+      let speedClass = "fast";
+      if (sec > 45) {
+        speedClass = "slow";
+      } else if (sec >= 20) {
+        speedClass = "medium";
+      }
+
+      const col = document.createElement("div");
+      col.className = "sparkline-bar-col";
+
+      const correctnessText = isCorrect === true ? "✓ Đúng" : (isCorrect === false ? "✗ Sai" : "");
+      const tooltip = document.createElement("div");
+      tooltip.className = "sparkline-tooltip";
+      tooltip.textContent = `C${qNum}: ${sec}s ${correctnessText ? '• ' + correctnessText : ''}`;
+
+      const bar = document.createElement("div");
+      bar.className = `sparkline-bar ${speedClass}`;
+      bar.style.height = `${heightPercent}%`;
+
+      const label = document.createElement("div");
+      label.className = "sparkline-bar-label";
+      label.textContent = `${qNum}`;
+
+      col.appendChild(tooltip);
+      col.appendChild(bar);
+      col.appendChild(label);
+
+      elements.sparklineBars.appendChild(col);
+    });
   }
 
   // Render xem lại chi tiết 20 câu
